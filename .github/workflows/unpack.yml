@@ -22,6 +22,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          rm -f .github/workflows/build-apk.yml
           git add -A
           git commit -m "Prepare Military Fit Android project"
           git push
