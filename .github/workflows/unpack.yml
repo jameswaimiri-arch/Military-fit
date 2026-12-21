@@ -1,28 +1,43 @@
-name: Prepare Military Fit
+
+name: Build MILITARY FIT APK
 
 on:
   workflow_dispatch:
+  push:
+    branches:
+      - main
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
-  extract:
+  build:
     runs-on: ubuntu-latest
+
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout project
+        uses: actions/checkout@v4
 
-      - name: Extract project
-        run: |
-          unzip -q MilitaryFit-Phone-Build.zip -d /tmp/mf
-          cp -R /tmp/mf/MilitaryFit/. .
-          rm -rf MilitaryFit
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
 
-      - name: Save project
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          rm -f .github/workflows/build-apk.yml
-          git add -A
-          git commit -m "Prepare Military Fit Android project"
-          git push
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+
+      - name: Build APK
+        run: gradle assembleDebug
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: military-fit-debug-apk
+          path: app/build/outputs/apk/debug/app-debug.apk
+
