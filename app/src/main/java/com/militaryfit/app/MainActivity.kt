@@ -7,6 +7,7 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
@@ -16,7 +17,10 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -42,7 +46,7 @@ class MainActivity : ComponentActivity() {
     }
 }
 
-data class Exercise(val name: String, val sets: String, val cue: String)
+data class Exercise(val name: String, val sets: String, val cue: String, val image: Int)
 
 @Composable fun MilitaryFitApp() {
     val context = androidx.compose.ui.platform.LocalContext.current
@@ -51,11 +55,11 @@ data class Exercise(val name: String, val sets: String, val cue: String)
     var selected by remember { mutableStateOf("TODAY") }
     var level by remember { mutableStateOf("RECRUIT") }
     val exercises = listOf(
-        Exercise("Push-ups", "3 sets × 8 reps", "Keep your body straight. Lower your chest with control, then press up."),
-        Exercise("Bodyweight squats", "3 sets × 12 reps", "Feet about shoulder-width. Sit hips back, keep heels grounded, stand tall."),
-        Exercise("Forearm plank", "3 sets × 20 seconds", "Elbows under shoulders. Brace your core and keep a straight line."),
-        Exercise("Reverse lunges", "2 sets × 8 each leg", "Step back gently, lower both knees, then drive through the front foot."),
-        Exercise("March or brisk walk", "8 minutes", "Move at a pace where you can still speak. Build toward running gradually.")
+        Exercise("Push-ups", "3 sets × 8 reps", "Keep your body straight. Lower your chest with control, then press up.", R.drawable.pushups),
+        Exercise("Bodyweight squats", "3 sets × 12 reps", "Feet about shoulder-width. Sit hips back, keep heels grounded, stand tall.", R.drawable.squats),
+        Exercise("Forearm plank", "3 sets × 20 seconds", "Elbows under shoulders. Brace your core and keep a straight line.", R.drawable.plank),
+        Exercise("Reverse lunges", "2 sets × 8 each leg", "Step back gently, lower both knees, then drive through the front foot.", R.drawable.lunges),
+        Exercise("March or brisk walk", "8 minutes", "Move at a pace where you can still speak. Build toward running gradually.", R.drawable.march)
     )
     MaterialTheme(colorScheme = darkColorScheme(background = Ink, surface = Panel, primary = Army, onPrimary = Ink, onBackground = Khaki, onSurface = Khaki)) {
         Scaffold(containerColor = Ink, bottomBar = {
@@ -75,7 +79,15 @@ data class Exercise(val name: String, val sets: String, val cue: String)
                 if (selected == "TODAY") {
                     item { CardBlock { Text("GOOD MORNING, RECRUIT", color = Army, fontWeight = FontWeight.Bold); Text("NO EXCUSES. JUST DISCIPLINE.", color = Khaki, fontSize = 19.sp, fontWeight = FontWeight.ExtraBold); Text("Daily reminder: 05:00 • East Africa Time", color = Muted, fontSize = 12.sp) } }
                     item { CardBlock { Text("TODAY'S FIELD SESSION", color = Army, fontWeight = FontWeight.Bold); Text("FOUNDATION CIRCUIT", color = Khaki, fontSize = 20.sp, fontWeight = FontWeight.Bold); Text("25–30 minutes • Beginner friendly", color = Muted) } }
-                    items(exercises) { ex -> CardBlock { Text(ex.name, color = Khaki, fontSize = 17.sp, fontWeight = FontWeight.Bold); Text(ex.sets, color = Army, fontWeight = FontWeight.SemiBold); Text(ex.cue, color = Muted, fontSize = 13.sp) } }
+                    items(exercises) { ex ->
+                        CardBlock {
+                            Image(painter = painterResource(ex.image), contentDescription = "Demonstration of ${ex.name}", modifier = Modifier.fillMaxWidth().height(176.dp).clip(RoundedCornerShape(12.dp)), contentScale = ContentScale.Crop)
+                            Text("FORM GUIDE", color = Army, fontSize = 10.sp, fontWeight = FontWeight.Bold)
+                            Text(ex.name, color = Khaki, fontSize = 17.sp, fontWeight = FontWeight.Bold)
+                            Text(ex.sets, color = Army, fontWeight = FontWeight.SemiBold)
+                            Text(ex.cue, color = Muted, fontSize = 13.sp)
+                        }
+                    }
                     item {
                         Button(onClick = { completed += 1; prefs.edit().putInt("completed", completed).apply() }, modifier = Modifier.fillMaxWidth(), colors = ButtonDefaults.buttonColors(containerColor = Army), shape = RoundedCornerShape(12.dp)) {
                             Text("MARK TODAY'S WORKOUT COMPLETE", color = Ink, fontWeight = FontWeight.Black)
