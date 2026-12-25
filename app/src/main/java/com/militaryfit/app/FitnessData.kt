@@ -47,8 +47,8 @@ val exercisePhotoGuide = listOf(
     ExercisePhoto(
         "LUNGES",
         "Step forward or backward, lower under control and keep your front knee tracking over your foot.",
-        "https://media.self.com/photos/5b3a2e130d3bd2286974667a/4%3A3/w_2560%2Cc_limit/woman-doing-lunges.jpg",
-        "SELF"
+        "https://images.pexels.com/photos/6455812/pexels-photo-6455812.jpeg?auto=compress&cs=tinysrgb&w=1200",
+        "Julia Larson / Pexels"
     ),
     ExercisePhoto(
         "MARCHING / WARM-UP",
