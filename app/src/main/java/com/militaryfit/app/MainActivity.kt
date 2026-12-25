@@ -19,7 +19,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
-import coil.compose.AsyncImage
+import coil.compose.SubcomposeAsyncImage
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
@@ -245,13 +245,30 @@ private fun CardBlock(content: @Composable ColumnScope.() -> Unit) {
 private fun ExercisePhotoCard(photo: ExercisePhoto) {
     CardBlock {
         Text(photo.title, color = Army, fontWeight = FontWeight.Bold, fontSize = 12.sp)
-        AsyncImage(
+        SubcomposeAsyncImage(
             model = photo.imageUrl,
             contentDescription = "Real exercise demonstration: ${photo.title}",
             modifier = Modifier.fillMaxWidth().height(174.dp),
-            contentScale = ContentScale.Crop
+            contentScale = ContentScale.Crop,
+            loading = {
+                PhotoImageMessage("LOADING EXERCISE PHOTO…")
+            },
+            error = {
+                PhotoImageMessage("PHOTO UNAVAILABLE — CHECK INTERNET")
+            }
         )
         Text(photo.caption, color = Khaki, fontSize = 13.sp)
         Text(photo.credit, color = Muted, fontSize = 10.sp)
+    }
+}
+
+
+@Composable
+private fun PhotoImageMessage(message: String) {
+    Box(
+        modifier = Modifier.fillMaxWidth().height(174.dp).background(Color(0xFF303A2D)),
+        contentAlignment = Alignment.Center
+    ) {
+        Text(message, color = Khaki, fontSize = 12.sp, fontWeight = FontWeight.Bold)
     }
 }
