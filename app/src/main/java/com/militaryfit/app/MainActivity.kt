@@ -165,6 +165,28 @@ fun MilitaryFitApp() {
                                 Text("Portions matter: include a protein source at each main meal and add snacks if you are not gaining weight.", color = Muted, fontSize = 12.sp)
                             }
                         }
+                        item {
+                            CardBlock {
+                                Text("REAL KENYAN FOOD PHOTOS", color = Army, fontWeight = FontWeight.Bold)
+                                Image(painter = painterResource(R.drawable.kenyan_meal_ugali), contentDescription = "Ugali with beans and sukuma wiki", modifier = Modifier.fillMaxWidth().height(190.dp), contentScale = ContentScale.Crop)
+                                Text("Ugali, beans and sukuma wiki", color = Khaki, fontWeight = FontWeight.Bold)
+                                Text("An affordable energy and protein-rich meal idea.", color = Muted, fontSize = 12.sp)
+                            }
+                        }
+                        item {
+                            CardBlock {
+                                Image(painter = painterResource(R.drawable.kenyan_meal_githeri), contentDescription = "Kenyan githeri", modifier = Modifier.fillMaxWidth().height(190.dp), contentScale = ContentScale.Crop)
+                                Text("Githeri", color = Khaki, fontWeight = FontWeight.Bold)
+                                Text("Maize and beans; add avocado or greens for a fuller plate.", color = Muted, fontSize = 12.sp)
+                            }
+                        }
+                        item {
+                            CardBlock {
+                                Image(painter = painterResource(R.drawable.kenyan_meal_chapati_beans), contentDescription = "Chapati and beans", modifier = Modifier.fillMaxWidth().height(190.dp), contentScale = ContentScale.Crop)
+                                Text("Chapati and beans", color = Khaki, fontWeight = FontWeight.Bold)
+                                Text("A filling meal option from the weekly menu.", color = Muted, fontSize = 12.sp)
+                            }
+                        }
                         items(weeklyPlan) { day ->
                             CardBlock {
                                 Text(day.day, color = Army, fontWeight = FontWeight.Bold, fontSize = 11.sp)
@@ -245,11 +267,11 @@ private fun CardBlock(content: @Composable ColumnScope.() -> Unit) {
 @Composable
 private fun ExercisePhotoCard(photo: ExercisePhoto) {
     val artwork = when {
-        photo.title.contains("PUSH", ignoreCase = true) -> R.drawable.demo_pushups
-        photo.title.contains("SQUAT", ignoreCase = true) -> R.drawable.demo_squats
-        photo.title.contains("PLANK", ignoreCase = true) -> R.drawable.demo_plank
-        photo.title.contains("LUNGE", ignoreCase = true) -> R.drawable.demo_lunges
-        else -> R.drawable.demo_march
+        photo.title.contains("PUSH", ignoreCase = true) -> R.drawable.exercise_pushups
+        photo.title.contains("SQUAT", ignoreCase = true) -> R.drawable.exercise_squats
+        photo.title.contains("PLANK", ignoreCase = true) -> R.drawable.exercise_plank
+        photo.title.contains("LUNGE", ignoreCase = true) -> R.drawable.exercise_lunges
+        else -> R.drawable.exercise_march
     }
     CardBlock {
         Text(photo.title, color = Army, fontWeight = FontWeight.Bold, fontSize = 12.sp)
@@ -260,6 +282,6 @@ private fun ExercisePhotoCard(photo: ExercisePhoto) {
             contentScale = ContentScale.Fit
         )
         Text(photo.caption, color = Khaki, fontSize = 13.sp)
-        Text("OFFLINE EXERCISE ILLUSTRATION", color = Muted, fontSize = 10.sp)
+        Text("REAL EXERCISE PHOTO • INCLUDED OFFLINE", color = Muted, fontSize = 10.sp)
     }
 }

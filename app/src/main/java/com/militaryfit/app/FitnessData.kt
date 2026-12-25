@@ -26,11 +26,11 @@ data class ExercisePhoto(
 val exercisePhotoGuide = listOf(
     ExercisePhoto(
         "PUSH-UPS",
-        "Keep your body in one straight line. The illustration shows an easier incline push-up variation; use a stable bench or wall if floor push-ups are too difficult."
+        "Keep your body in one straight line. The photo demonstrates an easier incline push-up variation; use a stable bench or wall if floor push-ups are too difficult."
     ),
     ExercisePhoto(
         "SQUATS",
-        "Sit your hips back, keep your chest lifted and track your knees in line with your toes. The illustration shows the squat movement; practise the same movement without weights."
+        "Sit your hips back, keep your chest lifted and track your knees in line with your toes. The photo demonstrates the squat movement; practise the same movement without weights."
     ),
     ExercisePhoto(
         "PLANK",

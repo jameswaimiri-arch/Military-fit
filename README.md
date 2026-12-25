@@ -31,3 +31,8 @@ The GitHub Actions workflow **Build MILITARY FIT APK** runs on pushes to `main` 
 ## Training and nutrition safety
 
 This is general fitness guidance, not official military training or medical care. Start with controlled form, warm up, rest between sets, and stop if you feel pain. The calorie and protein targets are estimates and should be adjusted using appetite and weekly weight trends. If low body weight is unintentional or weight is falling, seek a health check.
+
+
+## Bundled photograph sources
+
+The build workflow downloads the following photographs into Android resources before packaging, so they are available offline after installation: Pexels push-up photo (https://www.pexels.com/photo/man-doing-push-ups-4162494/); BodySpec squat photo (https://www.bodyspec.com/blog/post/the_ultimate_10000_steps_a_day_guide); Business Insider plank photo (https://www.businessinsider.com/exercise-moves-for-summer-fitness-2018-5); Alex Fergus lunge photo (https://www.alexfergus.com/blog/home-workout-program); CTO-AM marching photo (https://cto-am.com/rehabilitacion-cadera.php); Arise ugali meal photo (https://www.arise-app.com/dish/Ugali-with-Beans-and-Greens%2C-and-Tea); World Food Guide githeri photo (https://worldfood.guide/photo/githeri_6005/); Royal Food chapati and beans photo (https://royalfood.co.ke/product/chapati-beans/).
