@@ -40,6 +40,7 @@ jobs:
           curl -fL --retry 3 -A "Mozilla/5.0" "https://upload.wikimedia.org/wikipedia/commons/4/48/Ugali_%26_Sukuma_Wiki.jpg" -o app/src/main/res/drawable-nodpi/kenyan_meal_ugali.jpg
           curl -fL --retry 3 -A "Mozilla/5.0" "https://upload.wikimedia.org/wikipedia/commons/1/11/Githeri.jpg" -o app/src/main/res/drawable-nodpi/kenyan_meal_githeri.jpg
           curl -fL --retry 3 -A "Mozilla/5.0" "https://images.pexels.com/photos/7351644/pexels-photo-7351644.jpeg?auto=compress&cs=tinysrgb&w=1200" -o app/src/main/res/drawable-nodpi/kenyan_meal_chapati_beans.jpg
+          curl -fL --retry 3 -A "Mozilla/5.0" "https://images.pexels.com/photos/6455812/pexels-photo-6455812.jpeg?auto=compress&cs=tinysrgb&w=1200" -o app/src/main/res/drawable-nodpi/exercise_lunges.jpg
           find app/src/main/res/drawable-nodpi -type f -size +5k -print
       - name: Build APK
         run: gradle assembleDebug
