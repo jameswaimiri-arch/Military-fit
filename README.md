@@ -36,3 +36,6 @@ This is general fitness guidance, not official military training or medical care
 ## Bundled photograph sources
 
 The build workflow downloads the following photographs into Android resources before packaging, so they are available offline after installation: Pexels push-up photo (https://www.pexels.com/photo/man-doing-push-ups-4162494/); BodySpec squat photo (https://www.bodyspec.com/blog/post/the_ultimate_10000_steps_a_day_guide); Business Insider plank photo (https://www.businessinsider.com/exercise-moves-for-summer-fitness-2018-5); Alex Fergus lunge photo (https://www.alexfergus.com/blog/home-workout-program); CTO-AM marching photo (https://cto-am.com/rehabilitacion-cadera.php); Arise ugali meal photo (https://www.arise-app.com/dish/Ugali-with-Beans-and-Greens%2C-and-Tea); World Food Guide githeri photo (https://worldfood.guide/photo/githeri_6005/); Royal Food chapati and beans photo (https://royalfood.co.ke/product/chapati-beans/).
+
+
+Build update: this revision replaces exercise vector artwork with bundled photographs and adds Kenyan meal photos to the Nutrition tab. The workflow downloads the photo assets before packaging the APK.
