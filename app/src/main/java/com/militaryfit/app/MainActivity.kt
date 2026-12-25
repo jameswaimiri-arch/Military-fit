@@ -18,6 +18,8 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.ContentScale
+import coil.compose.AsyncImage
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
@@ -137,6 +139,9 @@ fun MilitaryFitApp() {
                                 Text("Five strength sessions, one active-recovery day and one rest day. Morning workouts.", color = Muted, fontSize = 12.sp)
                             }
                         }
+                        items(exercisePhotoGuide) { photo ->
+                            ExercisePhotoCard(photo)
+                        }
                         items(weeklyPlan) { day ->
                             CardBlock {
                                 Text(day.day, color = Army, fontWeight = FontWeight.Bold, fontSize = 11.sp)
@@ -232,5 +237,21 @@ fun MilitaryFitApp() {
 private fun CardBlock(content: @Composable ColumnScope.() -> Unit) {
     Card(colors = CardDefaults.cardColors(containerColor = Panel), shape = RoundedCornerShape(16.dp), modifier = Modifier.fillMaxWidth()) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp), content = content)
+    }
+}
+
+
+@Composable
+private fun ExercisePhotoCard(photo: ExercisePhoto) {
+    CardBlock {
+        Text(photo.title, color = Army, fontWeight = FontWeight.Bold, fontSize = 12.sp)
+        AsyncImage(
+            model = photo.imageUrl,
+            contentDescription = "Real exercise demonstration: ${photo.title}",
+            modifier = Modifier.fillMaxWidth().height(174.dp),
+            contentScale = ContentScale.Crop
+        )
+        Text(photo.caption, color = Khaki, fontSize = 13.sp)
+        Text(photo.credit, color = Muted, fontSize = 10.sp)
     }
 }
