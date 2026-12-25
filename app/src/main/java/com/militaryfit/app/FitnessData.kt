@@ -29,25 +29,25 @@ val exercisePhotoGuide = listOf(
     ExercisePhoto(
         "PUSH-UPS",
         "Keep your body in one straight line. This photo shows an easier incline push-up variation; use a stable bench or wall if floor push-ups are too difficult.",
-        "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/Civilian_push-up.jpg/960px-Civilian_push-up.jpg",
+        "https://upload.wikimedia.org/wikipedia/commons/thumb/3/33/Civilian_push-up.jpg/960px-Civilian_push-up.jpg",
         "Photo: Herzi Pinki · CC BY-SA 4.0"
     ),
     ExercisePhoto(
         "SQUATS",
         "Sit your hips back, keep your chest lifted and track your knees in line with your toes. The photo shows a barbell squat demonstration; practise the same movement without weights.",
-        "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/Squat_clean.jpg/960px-Squat_clean.jpg",
+        "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0e/Squat_clean.jpg/960px-Squat_clean.jpg",
         "Photo: FunesFacuu · CC0"
     ),
     ExercisePhoto(
         "PLANK",
         "Brace your stomach and keep shoulders, hips and heels aligned. Avoid letting your lower back sag.",
-        "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ee/Plank.jpg/960px-Plank.jpg",
+        "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ee/Plank.jpg/960px-Plank.jpg",
         "Photo: Jaykayfit · CC BY-SA 3.0"
     ),
     ExercisePhoto(
         "LUNGES",
         "Step forward or backward, lower under control and keep your front knee tracking over your foot.",
-        "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/08/Girl_doing_lunges.jpg/1280px-Girl_doing_lunges.jpg",
+        "https://upload.wikimedia.org/wikipedia/commons/thumb/0/08/Girl_doing_lunges.jpg/1280px-Girl_doing_lunges.jpg",
         "Photo: PTPioneer · CC BY 2.0"
     ),
     ExercisePhoto(
