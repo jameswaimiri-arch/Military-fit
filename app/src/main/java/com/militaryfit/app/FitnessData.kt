@@ -21,27 +21,39 @@ val weeklyPlan = listOf(
 data class ExercisePhoto(
     val title: String,
     val caption: String,
+    val imageUrl: String,
+    val credit: String
 )
 
 val exercisePhotoGuide = listOf(
     ExercisePhoto(
         "PUSH-UPS",
-        "Keep your body in one straight line. The photo demonstrates an easier incline push-up variation; use a stable bench or wall if floor push-ups are too difficult."
+        "Keep your body in one straight line, lower under control and press the floor away. Use an incline variation if floor push-ups are too difficult.",
+        "https://images.pexels.com/photos/4720305/pexels-photo-4720305.jpeg?auto=compress&cs=tinysrgb&w=1200",
+        "Ketut Subiyanto / Pexels"
     ),
     ExercisePhoto(
         "SQUATS",
-        "Sit your hips back, keep your chest lifted and track your knees in line with your toes. The photo demonstrates the squat movement; practise the same movement without weights."
+        "Sit your hips back, keep your chest lifted and track your knees in line with your toes. Practise without weights first.",
+        "https://www.energy.fit/cdn/shop/articles/leg_workout_no_weights.jpg?v=1639065245&width=2048",
+        "Energy.fit"
     ),
     ExercisePhoto(
         "PLANK",
-        "Brace your stomach and keep shoulders, hips and heels aligned. Avoid letting your lower back sag."
+        "Brace your stomach and keep shoulders, hips and heels aligned. Avoid letting your lower back sag.",
+        "https://images.pexels.com/photos/4920466/pexels-photo-4920466.jpeg?auto=compress&cs=tinysrgb&w=1200",
+        "Gustavo Fring / Pexels"
     ),
     ExercisePhoto(
         "LUNGES",
-        "Step forward or backward, lower under control and keep your front knee tracking over your foot."
+        "Step forward or backward, lower under control and keep your front knee tracking over your foot.",
+        "https://media.self.com/photos/5b3a2e130d3bd2286974667a/4%3A3/w_2560%2Cc_limit/woman-doing-lunges.jpg",
+        "SELF"
     ),
     ExercisePhoto(
         "MARCHING / WARM-UP",
-        "Start with a comfortable marching pace, lift your knees gently and swing your arms naturally. Use a steady, controlled military-style marching rhythm."
+        "Start at a comfortable pace, lift your knees gently and swing your arms naturally for 2–3 minutes.",
+        "https://assets.nhs.uk/nhsuk-cms/images/NHSC_0318_marching-on-spot_1_3P2A1490.origina.width-1125.jpg",
+        "NHS"
     )
 )
