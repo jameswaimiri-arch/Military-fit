@@ -22,7 +22,8 @@ data class ExercisePhoto(
     val title: String,
     val caption: String,
     val imageUrl: String,
-    val credit: String
+    val credit: String,
+    val localImageResId: Int? = null
 )
 
 val exercisePhotoGuide = listOf(
@@ -48,7 +49,8 @@ val exercisePhotoGuide = listOf(
         "LUNGES",
         "Step forward or backward, lower under control and keep your front knee tracking over your foot.",
         "https://images.pexels.com/photos/6455812/pexels-photo-6455812.jpeg?auto=compress&cs=tinysrgb&w=1200",
-        "Julia Larson / Pexels"
+        "Julia Larson / Pexels",
+        R.drawable.exercise_lunges
     ),
     ExercisePhoto(
         "MARCHING / WARM-UP",
