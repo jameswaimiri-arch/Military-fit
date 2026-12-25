@@ -19,8 +19,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.res.painterResource
-import androidx.compose.foundation.Image
+import coil.compose.AsyncImage
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
@@ -266,22 +265,15 @@ private fun CardBlock(content: @Composable ColumnScope.() -> Unit) {
 
 @Composable
 private fun ExercisePhotoCard(photo: ExercisePhoto) {
-    val artwork = when {
-        photo.title.contains("PUSH", ignoreCase = true) -> R.drawable.exercise_pushups
-        photo.title.contains("SQUAT", ignoreCase = true) -> R.drawable.exercise_squats
-        photo.title.contains("PLANK", ignoreCase = true) -> R.drawable.exercise_plank
-        photo.title.contains("LUNGE", ignoreCase = true) -> R.drawable.exercise_lunges
-        else -> R.drawable.exercise_march
-    }
     CardBlock {
         Text(photo.title, color = Army, fontWeight = FontWeight.Bold, fontSize = 12.sp)
-        Image(
-            painter = painterResource(id = artwork),
-            contentDescription = "Offline exercise demonstration: ${photo.title}",
-            modifier = Modifier.fillMaxWidth().height(174.dp),
-            contentScale = ContentScale.Fit
+        AsyncImage(
+            model = photo.imageUrl,
+            contentDescription = "Real exercise photograph: ${photo.title}",
+            modifier = Modifier.fillMaxWidth().height(210.dp),
+            contentScale = ContentScale.Crop
         )
         Text(photo.caption, color = Khaki, fontSize = 13.sp)
-        Text("REAL EXERCISE PHOTO • INCLUDED OFFLINE", color = Muted, fontSize = 10.sp)
+        Text("PHOTO CREDIT: ${photo.credit}", color = Muted, fontSize = 10.sp)
     }
 }
