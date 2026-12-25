@@ -37,9 +37,9 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p app/src/main/res/drawable-nodpi
-          curl -fL --retry 3 -A "Mozilla/5.0" "https://www.arise-app.com/images/dishes/en/ugali-with-beans-and-greens-and-tea-x1rbca.webp" -o app/src/main/res/drawable-nodpi/kenyan_meal_ugali.webp
-          curl -fL --retry 3 -A "Mozilla/5.0" "https://wfg32p.s3.amazonaws.com/media/dishes/githeri_6005.jpg" -o app/src/main/res/drawable-nodpi/kenyan_meal_githeri.jpg
-          curl -fL --retry 3 -A "Mozilla/5.0" "https://royalfood.co.ke/wp-content/uploads/2025/05/Chapati-beans.jpg" -o app/src/main/res/drawable-nodpi/kenyan_meal_chapati_beans.jpg
+          curl -fL --retry 3 -A "Mozilla/5.0" "https://upload.wikimedia.org/wikipedia/commons/4/48/Ugali_%26_Sukuma_Wiki.jpg" -o app/src/main/res/drawable-nodpi/kenyan_meal_ugali.jpg
+          curl -fL --retry 3 -A "Mozilla/5.0" "https://upload.wikimedia.org/wikipedia/commons/1/11/Githeri.jpg" -o app/src/main/res/drawable-nodpi/kenyan_meal_githeri.jpg
+          curl -fL --retry 3 -A "Mozilla/5.0" "https://images.pexels.com/photos/7351644/pexels-photo-7351644.jpeg?auto=compress&cs=tinysrgb&w=1200" -o app/src/main/res/drawable-nodpi/kenyan_meal_chapati_beans.jpg
           find app/src/main/res/drawable-nodpi -type f -size +5k -print
       - name: Build APK
         run: gradle assembleDebug
