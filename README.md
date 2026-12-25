@@ -1,23 +1,33 @@
-# MILITARY FIT — Android starter project
+# MILITARY FIT
 
-Native Kotlin + Jetpack Compose Android starter with a tactical black / army-green / khaki interface, four training tiers, a beginner foundation session, a completion counter, and a daily 5:00 AM local-time reminder.
+A native Kotlin + Jetpack Compose fitness companion for Android, with a tactical black / army-green / khaki interface.
 
-## Build the APK using only an Android phone (free GitHub Actions)
+## Included in the current build
 
-1. Download this ZIP to your phone and extract it. You should see the `MilitaryFit` folder and its files.
-2. Sign in or create a free account at https://github.com.
-3. In GitHub, create a **new public repository** named `MilitaryFit` (public repositories can use standard GitHub-hosted Actions at no charge within applicable usage limits).
-4. Open the new empty repository in Chrome. Use the repository's **Add file → Upload files** option. Upload the *contents inside* the extracted `MilitaryFit` folder, including the hidden `.github` folder and its `workflows/build-apk.yml` file. If your phone's file picker hides `.github`, use GitHub's **Add file → Create new file** and create `.github/workflows/build-apk.yml` with the contents of the included workflow file.
-5. Commit the files to the `main` branch. The workflow starts automatically after the commit.
-6. In the repository, open **Actions → Build MILITARY FIT APK**. Wait for the run to finish successfully.
-7. Open the completed run and find **Artifacts → military-fit-debug-apk**. Download it and extract `app-debug.apk` on your phone.
-8. Tap the APK to install. Android may ask you to allow your browser or file manager to install unknown apps. Only allow this for the APK you built and trust.
+- Today dashboard with the 56 kg starting point, 60 kg milestone, and estimated daily food targets (about 2,650 kcal and 100 g protein).
+- Seven-day beginner home-training plan: five strength days, one active-recovery day, and one rest day.
+- Seven-day affordable Kenyan meal suggestions using familiar foods such as eggs, milk, oats, ugali, beans, ndengu, githeri, omena, sukuma wiki, rice, potatoes, groundnuts and yoghurt.
+- Progress screen with locally saved current weight, dated weight check-ins, completed-workout count, and recent completion dates.
+- Daily 05:00 local-time training reminder, notification permission handling, and reboot rescheduling.
+- Custom adaptive launcher icon.
 
-## Reminder behavior
-- Schedules a repeating, inexact Android alarm for 05:00 local device time.
-- Android 13+ asks for notification permission at first launch.
-- The reminder uses a notification channel and is rescheduled after device reboot.
-- Battery optimization and device settings can affect delivery; the reminder is not guaranteed to fire at the exact minute.
+## Build an APK
 
-## Prototype limitations
-This is a starter, not a finished production fitness product. Exercise demonstrations are written form cues; progress currently counts workouts marked complete. Before public release, add richer exercise media, date-based workout history, configurable reminder settings, accessibility review, and device testing. Training is general fitness guidance, not official military training. Stop if you feel pain and scale movements to your ability.
+The GitHub Actions workflow **Build MILITARY FIT APK** runs on pushes to `main` and can also be started manually.
+
+1. Open the repository's **Actions** tab.
+2. Select the latest successful **Build MILITARY FIT APK** run.
+3. Download the `military-fit-debug-apk` artifact.
+4. Extract the ZIP and install `app-debug.apk` on your Android phone. Android may ask you to permit installs from the file manager or browser used to open the APK.
+
+## Important limitations before production release
+
+- Exercise illustrations are currently vector artwork, not the requested real photographic demonstrations.
+- Meal suggestions are examples, not laboratory-verified 2,650 kcal / 100 g menus; actual energy and protein depend on serving sizes and food preparation.
+- Progress data is stored locally on this device and is not cloud-synced.
+- The debug APK has not been physically installed and tested on the Infinix HOT 50 Pro yet.
+- Reminder delivery can be affected by Android battery settings and is not guaranteed at the exact minute.
+
+## Training and nutrition safety
+
+This is general fitness guidance, not official military training or medical care. Start with controlled form, warm up, rest between sets, and stop if you feel pain. The calorie and protein targets are estimates and should be adjusted using appetite and weekly weight trends. If low body weight is unintentional or weight is falling, seek a health check.
