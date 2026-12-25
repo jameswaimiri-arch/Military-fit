@@ -51,6 +51,8 @@ fun MilitaryFitApp() {
     var completed by remember { mutableIntStateOf(prefs.getInt("completed", 0)) }
     var weight by remember { mutableStateOf(prefs.getString("weight", "56.0") ?: "56.0") }
     var weightInput by remember { mutableStateOf(weight) }
+    var weightHistory by remember { mutableStateOf(prefs.getString("weight_history", "") ?: "") }
+    var workoutHistory by remember { mutableStateOf(prefs.getString("workout_history", "") ?: "") }
     var selected by remember { mutableStateOf("TODAY") }
     var chosenDay by remember { mutableIntStateOf(0) }
 
@@ -114,7 +116,12 @@ fun MilitaryFitApp() {
                                 Text("CONSISTENCY", color = Army, fontWeight = FontWeight.Bold)
                                 Text("$completed workouts recorded", color = Khaki, fontSize = 24.sp, fontWeight = FontWeight.Black)
                                 Button(
-                                    onClick = { completed += 1; prefs.edit().putInt("completed", completed).apply() },
+                                    onClick = {
+                                        completed += 1
+                                        val stamp = java.text.SimpleDateFormat("dd MMM yyyy", java.util.Locale.getDefault()).format(java.util.Date())
+                                        workoutHistory = (listOf(stamp) + workoutHistory.split("|").filter { it.isNotBlank() }).distinct().take(30).joinToString("|")
+                                        prefs.edit().putInt("completed", completed).putString("workout_history", workoutHistory).apply()
+                                    },
                                     modifier = Modifier.fillMaxWidth(),
                                     colors = ButtonDefaults.buttonColors(containerColor = Army),
                                     shape = RoundedCornerShape(12.dp)
@@ -188,13 +195,23 @@ fun MilitaryFitApp() {
                                         if (value != null && value in 30f..250f) {
                                             weight = String.format(java.util.Locale.US, "%.1f", value)
                                             weightInput = weight
-                                            prefs.edit().putString("weight", weight).apply()
+                                            val stamp = java.text.SimpleDateFormat("dd MMM yyyy", java.util.Locale.getDefault()).format(java.util.Date())
+                                            weightHistory = (listOf("$stamp: $weight kg") + weightHistory.split("|").filter { it.isNotBlank() }).take(12).joinToString("|")
+                                            prefs.edit().putString("weight", weight).putString("weight_history", weightHistory).apply()
                                         }
                                     },
                                     modifier = Modifier.fillMaxWidth(),
                                     colors = ButtonDefaults.buttonColors(containerColor = Army)
                                 ) { Text("SAVE WEIGHT", color = Ink, fontWeight = FontWeight.Bold) }
                                 Text("Saved weight: $weight kg", color = Khaki)
+                                if (weightHistory.isNotBlank()) {
+                                    Text("WEIGHT CHECK-INS", color = Army, fontWeight = FontWeight.Bold, fontSize = 11.sp)
+                                    weightHistory.split("|").filter { it.isNotBlank() }.forEach { Text("• $it", color = Muted, fontSize = 12.sp) }
+                                }
+                                if (workoutHistory.isNotBlank()) {
+                                    Text("RECENT COMPLETED SESSIONS", color = Army, fontWeight = FontWeight.Bold, fontSize = 11.sp)
+                                    workoutHistory.split("|").filter { it.isNotBlank() }.take(7).forEach { Text("• $it", color = Muted, fontSize = 12.sp) }
+                                }
                                 Text("Weigh once a week under similar conditions. A gradual gain of roughly 0.15–0.25 kg per week is a reasonable starting trend; if your average is unchanged for two weeks, consider adding a small snack.", color = Muted, fontSize = 12.sp)
                             }
                         }
