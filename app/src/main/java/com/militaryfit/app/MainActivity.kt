@@ -269,12 +269,21 @@ private fun CardBlock(content: @Composable ColumnScope.() -> Unit) {
 private fun ExercisePhotoCard(photo: ExercisePhoto) {
     CardBlock {
         Text(photo.title, color = Army, fontWeight = FontWeight.Bold, fontSize = 12.sp)
-        AsyncImage(
-            model = photo.imageUrl,
-            contentDescription = "Real exercise photograph: ${photo.title}",
-            modifier = Modifier.fillMaxWidth().height(210.dp),
-            contentScale = ContentScale.Crop
-        )
+        if (photo.localImageResId != null) {
+            Image(
+                painter = painterResource(photo.localImageResId),
+                contentDescription = "Real exercise photograph: ${photo.title}",
+                modifier = Modifier.fillMaxWidth().height(210.dp),
+                contentScale = ContentScale.Crop
+            )
+        } else {
+            AsyncImage(
+                model = photo.imageUrl,
+                contentDescription = "Real exercise photograph: ${photo.title}",
+                modifier = Modifier.fillMaxWidth().height(210.dp),
+                contentScale = ContentScale.Crop
+            )
+        }
         Text(photo.caption, color = Khaki, fontSize = 13.sp)
         Text("PHOTO CREDIT: ${photo.credit}", color = Muted, fontSize = 10.sp)
     }
