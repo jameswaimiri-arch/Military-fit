@@ -20,6 +20,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import coil.compose.SubcomposeAsyncImage
+import coil.request.ImageRequest
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
@@ -243,10 +244,18 @@ private fun CardBlock(content: @Composable ColumnScope.() -> Unit) {
 
 @Composable
 private fun ExercisePhotoCard(photo: ExercisePhoto) {
+    val context = androidx.compose.ui.platform.LocalContext.current
+    val imageRequest = remember(photo.imageUrl) {
+        ImageRequest.Builder(context)
+            .data(photo.imageUrl)
+            .setHeader("User-Agent", "MilitaryFit/1.1 (Android exercise photo viewer)")
+            .crossfade(true)
+            .build()
+    }
     CardBlock {
         Text(photo.title, color = Army, fontWeight = FontWeight.Bold, fontSize = 12.sp)
         SubcomposeAsyncImage(
-            model = photo.imageUrl,
+            model = imageRequest,
             contentDescription = "Real exercise demonstration: ${photo.title}",
             modifier = Modifier.fillMaxWidth().height(174.dp),
             contentScale = ContentScale.Crop,
